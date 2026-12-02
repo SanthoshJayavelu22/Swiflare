@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <!-- OpenAI Pixel -->
+    <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"4KuQVGaEKfuUcsk8pzq73w",debug:true});</script>
+    <title>Website Development Case Study: SEMI (Society for Emergency Medicine India) | Swiflare AI Innovations</title>
+    <!-- favicons Icons -->
+    <link href="assets/website-images/fav.png" rel="icon" type="image/png" />
+    <link href="assets/website-images/fav.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="assets/images/favicons/site.webmanifest" rel="manifest" />
+    <link rel="canonical" href="https://www.swiflare.com/case-study-semi.html" />
+
+    <!-- SEO & Open Graph Meta -->
+    <meta name="description" content="Case Study: How Swiflare AI Innovations engineered an authoritative institutional web architecture for Society for Emergency Medicine India (SEMI) featuring high-concurrency Nginx VPS stability, 100/100 Core Web Vitals SEO, and medical education portals." />
+    <meta name="keywords" content="Society for Emergency Medicine India, SEMI case study, institutional website development, medical portal architecture, EMCON website, high traffic medical society portal, Swiflare" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.swiflare.com/case-study-semi.html" />
+    <meta property="og:title" content="Case Study: Society for Emergency Medicine India (SEMI) | Institutional Web Architecture by Swiflare" />
+    <meta property="og:description" content="Discover how Swiflare engineered a high-capacity institutional web ecosystem with Nginx reverse proxy stability, EMCON conference integration, and 100/100 SEO for India's apex emergency medicine body." />
+    <meta property="og:image" content="https://www.swiflare.com/assets/website-images/logo.png" />
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Marcellus&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
+
+    <!-- CSS Frameworks & Plugins -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/animate.min.css" rel="stylesheet" />
+    <link href="assets/css/custom-animate.css" rel="stylesheet" />
+    <link href="assets/css/font-awesome-all.css" rel="stylesheet" />
+    <link href="assets/css/flaticon.css" rel="stylesheet" />
+    <link href="assets/css/aos.css" rel="stylesheet" />
+    <link href="assets/css/style.css" rel="stylesheet" />
+    <link href="assets/css/responsive.css" rel="stylesheet" />
+    <link href="assets/css/module-css/footer.css" rel="stylesheet" />
+    <link href="assets/css/swiflare-fixes.css?v=9.8" rel="stylesheet" />
+    <link href="assets/css/module-css/custom-service-detail.css" rel="stylesheet" />
+
+    <!-- Case Study Page Styles -->
+    <style>
+        :root {
+            --brand-navy: #02155A;
+            --brand-blue: #4F7CFF;
+            --brand-dark: #0B1026;
+            --brand-light: #F4F7FC;
+            --brand-gray: #64748B;
+            --brand-emerald: #10B981;
+            --brand-card-border: #E2E8F0;
+        }
+
+        /* Hero Styling */
+        .cs-hero {
+            background: radial-gradient(circle at 85% 15%, rgba(79, 124, 255, 0.18) 0%, rgba(2, 21, 90, 0.95) 45%, #070B1E 100%), #070B1E;
+            padding: 100px 0 100px;
+            position: relative;
+            overflow: hidden;
+            color: #ffffff;
+        }
+
+        .cs-hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: -150px;
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, rgba(79, 124, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cs-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #93C5FD;
+            background: rgba(147, 197, 253, 0.12);
+            border: 1px solid rgba(147, 197, 253, 0.28);
+            padding: 7px 18px;
+            border-radius: 30px;
+            margin-bottom: 22px;
+        }
+
+        .cs-badge-pill .cs-pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #60A5FA;
+            box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.7);
+            animation: cs-pulse 2s infinite;
+        }
+
+        @keyframes cs-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(96, 165, 250, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
+        }
+
+        .cs-hero-title {
+            font-family: 'Marcellus', serif !important;
+            font-size: 46px !important;
+            line-height: 1.18 !important;
+            font-weight: 400 !important;
+            margin-bottom: 20px;
+            color: #ffffff !important;
+        }
+
+        .cs-hero-title em {
+            font-style: normal;
+            background: linear-gradient(135deg, #60A5FA 0%, #A5B4FC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cs-hero-lead {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16.5px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.82);
+            margin-bottom: 25px;
+        }
+
+        /* Hero Quick Overview Card */
+        .cs-overview-bar {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-top: 25px;
+        }
+
+        .cs-overview-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .cs-overview-item span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.55);
+            font-weight: 600;
+        }
+
+        .cs-overview-item strong {
+            font-family: 'Kanit', sans-serif;
+            font-size: 15px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .cs-overview-item a {
+            color: #60A5FA;
+            text-decoration: underline;
+            word-break: break-all;
+            transition: color 0.2s;
+        }
+
+        .cs-overview-item a:hover {
+            color: #ffffff;
+        }
+
+        /* Hero Right-Side Mockup Device Showcase */
+        .cs-hero-side-mockup {
+            position: relative;
+            border-radius: 20px;
+            padding: 8px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 35px rgba(79, 124, 255, 0.2);
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .cs-hero-side-mockup:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55), 0 0 45px rgba(79, 124, 255, 0.3);
+        }
+
+        .cs-hero-side-mockup img {
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            display: block;
+            background: #0B1026;
+        }
+
+        .cs-blueprint-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: all 0.25s;
+        }
+
+        .cs-blueprint-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .cs-blueprint-step:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(79, 124, 255, 0.4);
+            transform: translateX(4px);
+        }
+
+        .cs-blueprint-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(79, 124, 255, 0.2);
+            color: #60A5FA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .cs-blueprint-info h5 {
+            font-family: 'Kanit', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            margin: 0 0 3px;
+        }
+
+        .cs-blueprint-info p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12.5px;
+            color: #CBD5E1;
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        /* Architecture Triad Cards */
+        .cs-triad-section {
+            padding: 70px 0;
+            background: #ffffff;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .cs-triad-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 32px 28px;
+            height: 100%;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            box-shadow: 0 4px 20px rgba(11, 16, 38, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cs-triad-card:hover {
+            transform: translateY(-6px);
+            border-color: #4F7CFF;
+            box-shadow: 0 20px 40px rgba(2, 21, 90, 0.09);
+        }
+
+        .cs-triad-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: rgba(2, 21, 90, 0.06);
+            color: #02155A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .cs-triad-card h3 {
+            font-family: 'Kanit', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #0B1026;
+            margin-bottom: 14px;
+        }
+
+        .cs-triad-points {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cs-triad-points li {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14.5px;
+            color: #475569;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.55;
+        }
+
+        .cs-triad-points li i {
+            color: #10B981;
+            font-size: 15px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* Detail Deep Dive Section */
+        .cs-detail-section {
+            padding: 80px 0 100px;
+            background: #F8FAFC;
+        }
+
+        .cs-block-card {
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            padding: 44px;
+            margin-bottom: 45px;
+            box-shadow: 0 6px 30px rgba(11, 16, 38, 0.04);
+        }
+
+        .cs-block-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #4F7CFF;
+            background: #EEF2FF;
+            padding: 6px 14px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .cs-block-card h2 {
+            font-family: 'Kanit', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #02155A;
+            margin-bottom: 16px;
+        }
+
+        .cs-block-card p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.75;
+            color: #475569;
+            margin-bottom: 24px;
+        }
+
+        /* Visual Slot Box */
+        .cs-visual-slot {
+            background: #02155A;
+            border-radius: 14px;
+            padding: 24px;
+            border: 1px solid rgba(79, 124, 255, 0.2);
+            color: #ffffff;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(2, 21, 90, 0.15);
+        }
+
+        .cs-visual-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+
+        .cs-visual-title {
+            font-family: 'Kanit', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .cs-visual-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: #10B981;
+            color: #ffffff;
+            padding: 3px 9px;
+            border-radius: 4px;
+        }
+
+        /* Lighthouse Score Grid */
+        .cs-lighthouse-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .cs-lh-circle-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cs-lh-circle {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.08);
+            border: 4px solid #10B981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Kanit', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #10B981;
+            margin-bottom: 10px;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+            position: relative;
+        }
+
+        .cs-lh-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #CBD5E1;
+        }
+
+        /* Comparison Table */
+        .cs-table-responsive {
+            overflow-x: auto;
+            margin: 25px 0 10px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .cs-metric-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .cs-metric-table th {
+            background: #02155A;
+            color: #ffffff;
+            font-family: 'Kanit', sans-serif;
+            font-size: 15px;
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .cs-metric-table td {
+            padding: 15px 20px;
+            font-size: 14.5px;
+            border-bottom: 1px solid #EEF2F7;
+            color: #334155;
+        }
+
+        .cs-metric-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cs-metric-table tr:hover td {
+            background: #F8FAFC;
+        }
+
+        .cs-score-badge {
+            display: inline-block;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+            font-size: 14.5px;
+            color: #065F46;
+            background: #D1FAE5;
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid #A7F3D0;
+        }
+
+        .cs-avg-badge {
+            display: inline-block;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            color: #64748B;
+            background: #F1F5F9;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+
+        /* Snyk & SSL Verification Grid */
+        .cs-security-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .cs-sec-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cs-sec-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cs-sec-left i {
+            color: #10B981;
+            font-size: 16px;
+        }
+
+        .cs-sec-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            color: #F8FAFC;
+        }
+
+        .cs-sec-grade {
+            font-family: 'Kanit', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: #10B981;
+            background: rgba(16, 185, 129, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* Highlights 2-Col Cards */
+        .cs-highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .cs-highlight-box {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 22px 20px;
+        }
+
+        .cs-highlight-box h4 {
+            font-family: 'Kanit', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #02155A;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cs-highlight-box p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #64748B;
+            margin: 0;
+        }
+
+        /* Feature Pills */
+        .cs-feature-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .cs-feature-pill {
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cs-feature-pill i {
+            color: #4F7CFF;
+            font-size: 12px;
+        }
+
+        /* Tech Stack Spec Grid */
+        .cs-stack-spec-card {
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 34px 30px;
+            box-shadow: 0 4px 18px rgba(11, 16, 38, 0.04);
+            margin-bottom: 50px;
+        }
+
+        .cs-spec-row {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            padding: 16px 0;
+            border-bottom: 1px solid #EEF2F7;
+            align-items: center;
+        }
+
+        .cs-spec-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .cs-spec-label {
+            font-family: 'Kanit', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #02155A;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .cs-spec-val {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            color: #334155;
+        }
+
+        /* Call to Action Banner */
+        .cs-action-banner {
+            background: radial-gradient(circle at 15% 20%, #031D7A 0%, #02155A 45%, #070B1E 100%);
+            border-radius: 24px;
+            padding: 60px 48px;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(2, 21, 90, 0.25);
+            border: 1px solid rgba(79, 124, 255, 0.25);
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .cs-action-banner h2 {
+            font-family: 'Kanit', sans-serif;
+            font-size: 38px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .cs-action-banner p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 680px;
+            margin: 0 auto 32px;
+            line-height: 1.65;
+        }
+
+        .cs-btn-cta-group {
+            display: inline-flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cs-btn-main {
+            background: #4F7CFF;
+            color: #ffffff !important;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 14px 32px;
+            border-radius: 9px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 24px rgba(79, 124, 255, 0.35);
+        }
+
+        .cs-btn-main:hover {
+            background: #3164f7;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(79, 124, 255, 0.5);
+        }
+
+        .cs-btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 30px;
+            border-radius: 9px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .cs-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 991px) {
+            .cs-hero-title { font-size: 40px !important; }
+            .cs-spec-row { grid-template-columns: 1fr; gap: 6px; }
+            .cs-security-grid { grid-template-columns: 1fr; }
+            .cs-highlight-grid { grid-template-columns: 1fr; }
+            .cs-lighthouse-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        }
+
+        @media (max-width: 600px) {
+            .cs-hero { padding: 90px 0 60px; }
+            .cs-hero-title { font-size: 32px !important; }
+            .cs-block-card { padding: 28px 20px; }
+            .cs-action-banner { padding: 40px 20px; }
+            .cs-action-banner h2 { font-size: 28px; }
+            .cs-overview-bar { padding: 20px; }
+            .cs-hero-side-mockup { margin-top: 20px; padding: 6px; border-radius: 14px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="border-shape-1"></div>
+    <div class="border-shape-2"></div>
+    <!-- Preloader -->
+    <div class="loader js-preloader">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!--Chat Popup-->
+    <div class="chat-popup" id="chat-popup">
+        <div class="popup-inner">
+            <div class="close-chat"><i class="fa fa-times"></i></div>
+            <div class="chat-form">
+                <p>Please fill out the form below and we will get back to you as soon as possible.</p>
+                <form action="assets/inc/sendemail.php" class="contact-form-validated" method="POST">
+                    <div class="form-group">
+                        <input name="name" placeholder="Your Name" required="" type="text" />
+                    </div>
+                    <div class="form-group">
+                        <input name="email" placeholder="Your Email" required="" type="email" />
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Your Text" required=""></textarea>
+                    </div>
+                    <div class="form-group message-btn">
+                        <button class="thm-btn" type="submit"> Submit Now
+                            <span class="fas fa-arrow-right"></span>
+                        </button>
+                    </div>
+                    <div class="result"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-wrapper">
+        <!-- Main Navigation Header -->
+        <header class="main-header">
+            <nav class="main-menu">
+                <div class="main-menu__wrapper">
+                    <div class="main-menu__wrapper-inner">
+                        <div class="main-menu__left">
+                            <div class="main-menu__logo">
+                                <a href="index.html"><img alt="Swiflare Logo" src="./assets/website-images/logo.png" /></a>
+                            </div>
+                        </div>
+                        <div class="main-menu__main-menu-box">
+                            <a class="mobile-nav__toggler" href="#"><i class="fa fa-bars"></i></a>
+                            <ul class="main-menu__list">
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="services.html">Services</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="main-menu__right">
+                            <div class="main-menu__btn-box">
+                                <a class="thm-btn" href="contact.html">Get A Quote <span class="icon-arrow-up-right"></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="stricky-header stricked-menu main-menu">
+            <div class="sticky-header__content"></div>
+        </div>
+
+        <!-- ================= Hero Section ================= -->
+        <section class="cs-hero">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <!-- Left Column: Hero Copy & Metadata -->
+                    <div class="col-lg-7" data-aos="fade-right" data-aos-duration="900">
+                        <div class="cs-badge-pill">
+                            <span class="cs-pulse-dot"></span> Institutional Architecture Case Study
+                        </div>
+                        <h1 class="cs-hero-title">
+                            Society for Emergency Medicine India: <br /><em>High-Capacity Medical Ecosystem</em>
+                        </h1>
+                        <p class="cs-hero-lead">
+                            As the governing national body representing thousands of emergency physicians, paramedics, and academic training institutions across India, SEMI required an authoritative, high-capacity digital ecosystem. Swiflare AI Innovations engineered an institutional-grade web platform built to handle heavy concurrent traffic, streamline academic resource delivery, and maintain strict data integrity.
+                        </p>
+
+                        <!-- Client Quick Summary Bar -->
+                        <div class="cs-overview-bar">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <div class="cs-overview-item">
+                                        <span>Client</span>
+                                        <strong>SEMI (semi.org.in)</strong>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="cs-overview-item">
+                                        <span>Organization Type</span>
+                                        <strong>Apex National Emergency Body</strong>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="cs-overview-item">
+                                        <span>Live Portal</span>
+                                        <strong><a href="http://semi.org.in" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> semi.org.in</a></strong>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="cs-overview-item">
+                                        <span>Core Impact</span>
+                                        <strong style="color: #10B981;"><i class="fas fa-shield-alt"></i> High-Concurrency VPS &amp; 100 SEO</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hero Conversion Actions -->
+                        <div class="cs-hero-ctas mt-4" style="display: flex; gap: 14px; flex-wrap: wrap;">
+                            <a href="#claim-mockup" class="csd-btn-primary open-lead-modal" style="background: #4F7CFF; color: #fff; padding: 13px 26px; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                                <i class="fa fa-gift"></i> Claim Free Website Mockup <span class="icon-arrow-up-right"></span>
+                            </a>
+                            <a href="tel:+917871737666" class="csd-btn-ghost" style="border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 13px 22px; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                                <i class="fa fa-phone"></i> Call +91 78717 37666
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Hero Device Mockup Showcase -->
+                    <div class="col-lg-5" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="150">
+                        <div class="cs-hero-side-mockup">
+                            <img src="assets/images/case-study-semi-mockup.jpg" 
+                                 alt="Society for Emergency Medicine India (SEMI) Portal Mockup - Desktop &amp; Mobile Viewports" 
+                                 loading="eager" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Project Overview & The Triad Architecture ================= -->
+        <section class="cs-triad-section">
+            <div class="container">
+                <div class="text-center" data-aos="fade-up" data-aos-duration="800" style="max-width: 820px; margin: 0 auto 50px;">
+                    <span class="cs-block-badge">Architecture Blueprint</span>
+                    <h2 style="font-family: 'Kanit', sans-serif; font-size: 38px; color: #0B1026; margin-bottom: 14px;">The Three Engineering Pillars</h2>
+                    <p style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: #64748B; line-height: 1.65; margin: 0;">
+                        The platform serves as the central hub for national emergency medicine conferences (EMCON), board certifications, academic curriculum downloads, member directories, and multi-state chapter operations.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Pillar 1 -->
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-duration="800" data-aos-delay="0">
+                        <div class="cs-triad-card">
+                            <div class="cs-triad-icon"><i class="fas fa-laptop-medical"></i></div>
+                            <h3>Scalable Academic Portal</h3>
+                            <ul class="cs-triad-points">
+                                <li><i class="fas fa-check"></i> Centralized clinical guidelines repository</li>
+                                <li><i class="fas fa-check"></i> EMCON national conference management</li>
+                                <li><i class="fas fa-check"></i> Multi-state chapter network navigation</li>
+                                <li><i class="fas fa-check"></i> Board certification &amp; exam circulars</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                        <div class="cs-triad-card" style="border-top: 4px solid #02155A;">
+                            <div class="cs-triad-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            <h3>High-Concurrency Stability</h3>
+                            <ul class="cs-triad-points">
+                                <li><i class="fas fa-check"></i> Nginx reverse proxy with Brotli/Gzip</li>
+                                <li><i class="fas fa-check"></i> High-speed VPS server deployment</li>
+                                <li><i class="fas fa-check"></i> Zero-lag PDF &amp; circular distribution</li>
+                                <li><i class="fas fa-check"></i> <strong>CLS 0.00</strong> layout stability on mobile</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                        <div class="cs-triad-card">
+                            <div class="cs-triad-icon"><i class="fas fa-shield-alt"></i></div>
+                            <h3>Institutional SEO &amp; Trust</h3>
+                            <ul class="cs-triad-points">
+                                <li><i class="fas fa-check"></i> <strong>100 / 100</strong> Core Web Vitals SEO</li>
+                                <li><i class="fas fa-check"></i> EducationalOrganization JSON-LD Schema</li>
+                                <li><i class="fas fa-check"></i> Automated Certbot SSL/TLS encryption</li>
+                                <li><i class="fas fa-check"></i> Hardened HSTS &amp; CSP defense headers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Detailed Technical Audit & Engineering Highlights ================= -->
+        <section class="cs-detail-section">
+            <div class="container">
+                <!-- Highlight 1: Multi-Chapter & Academic Architecture -->
+                <div class="cs-block-card" data-aos="fade-up" data-aos-duration="800">
+                    <span class="cs-block-badge"><i class="fas fa-network-wired"></i> Milestone 01</span>
+                    <h2>Robust Institutional &amp; Multi-Chapter Architecture</h2>
+                    <p>
+                        Medical societies require modular data structuring to serve students, practicing consultants, and governing council members simultaneously without clutter:
+                    </p>
+
+                    <div class="row g-4">
+                        <div class="col-lg-4">
+                            <div class="cs-highlight-box" style="height: 100%;">
+                                <h4><i class="fas fa-book-medical text-primary"></i> Centralized Academic Hub</h4>
+                                <p>Clean document architecture for emergency medicine residency guidelines, clinical practice protocols, research journal publications, and CME modules.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="cs-highlight-box" style="height: 100%;">
+                                <h4><i class="fas fa-calendar-check text-success"></i> National EMCON Integration</h4>
+                                <p>Dedicated event silos engineered for EMCON announcements, speaker schedules, abstract submissions, and delegate registrations with peak traffic stability.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="cs-highlight-box" style="height: 100%;">
+                                <h4><i class="fas fa-map-marked-alt text-info"></i> State Chapter Network</h4>
+                                <p>Structured regional hub navigation enabling doctors across every state chapter to access localized notifications, regional leadership contacts, and chapter initiatives.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-feature-pills">
+                        <div class="cs-feature-pill"><i class="fas fa-check"></i> Clinical Practice Guidelines</div>
+                        <div class="cs-feature-pill"><i class="fas fa-check"></i> EMCON Conference Hub</div>
+                        <div class="cs-feature-pill"><i class="fas fa-check"></i> Nationwide Member Directory</div>
+                        <div class="cs-feature-pill"><i class="fas fa-check"></i> State Chapters Directory</div>
+                        <div class="cs-feature-pill"><i class="fas fa-check"></i> CME Module Downloads</div>
+                        <div class="cs-feature-pill"><i class="fas fa-check"></i> Board Examination Notices</div>
+                    </div>
+                </div>
+
+                <!-- Highlight 2: Core Web Vitals & Asset Delivery -->
+                <div class="cs-block-card" data-aos="fade-up" data-aos-duration="800">
+                    <span class="cs-block-badge"><i class="fas fa-bolt"></i> Milestone 02</span>
+                    <h2>High-Performance Core Web Vitals &amp; Asset Delivery</h2>
+                    <p>
+                        Medical platforms often suffer from slow PDF downloads and bloated archives. Swiflare engineered the platform with lean, modern code standards:
+                    </p>
+
+                    <div class="row align-items-center g-4 mb-4">
+                        <div class="col-lg-7">
+                            <div class="cs-table-responsive">
+                                <table class="cs-metric-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Lighthouse Performance Metric</th>
+                                            <th>Achieved Benchmark</th>
+                                            <th>Standard Institutional Average</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Desktop Performance</strong></td>
+                                            <td><span class="cs-score-badge">94+ / 100</span></td>
+                                            <td><span class="cs-avg-badge">50 – 60 / 100</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Mobile Core Web Vitals</strong></td>
+                                            <td><span class="cs-score-badge">88+ / 100</span></td>
+                                            <td><span class="cs-avg-badge">40 – 50 / 100</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Technical SEO Audit</strong></td>
+                                            <td><span class="cs-score-badge">100 / 100</span></td>
+                                            <td><span class="cs-avg-badge">70 – 80 / 100</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Accessibility &amp; Contrast</strong></td>
+                                            <td><span class="cs-score-badge">92+ / 100</span></td>
+                                            <td><span class="cs-avg-badge">65 – 75 / 100</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Visual Verification Slot 1 -->
+                        <div class="col-lg-5">
+                            <div class="cs-visual-slot">
+                                <div class="cs-visual-header">
+                                    <div class="cs-visual-title"><i class="fab fa-google"></i> Google Lighthouse Technical Audit</div>
+                                    <span class="cs-visual-tag">Audit Verified</span>
+                                </div>
+                                <div class="cs-lighthouse-grid">
+                                    <div class="cs-lh-circle-wrap">
+                                        <div class="cs-lh-circle">94+</div>
+                                        <span class="cs-lh-label">Performance</span>
+                                    </div>
+                                    <div class="cs-lh-circle-wrap">
+                                        <div class="cs-lh-circle">92+</div>
+                                        <span class="cs-lh-label">Accessibility</span>
+                                    </div>
+                                    <div class="cs-lh-circle-wrap">
+                                        <div class="cs-lh-circle">95</div>
+                                        <span class="cs-lh-label">Best Practices</span>
+                                    </div>
+                                    <div class="cs-lh-circle-wrap">
+                                        <div class="cs-lh-circle">100</div>
+                                        <span class="cs-lh-label">SEO</span>
+                                    </div>
+                                </div>
+                                <p style="font-size: 12px; color: #94A3B8; text-align: center; margin: 12px 0 0;">
+                                    Benchmarked for heavy traffic spikes during national conference announcements and exam circulars.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-highlight-grid">
+                        <div class="cs-highlight-box">
+                            <h4><i class="fas fa-file-pdf text-danger"></i> Zero-Lag Document Access</h4>
+                            <p>Configured efficient server-side caching and compression for high-volume policy manuals, circulars, and academic resources.</p>
+                        </div>
+                        <div class="cs-highlight-box">
+                            <h4><i class="fas fa-mobile-alt text-primary"></i> Responsive Hospital Workstation UI</h4>
+                            <p>Designed for on-duty doctors and residents accessing emergency guidelines and contact numbers directly from mobile screens and ICU terminals.</p>
+                        </div>
+                        <div class="cs-highlight-box">
+                            <h4><i class="fas fa-layer-group text-success"></i> Layout Stability (CLS 0.00)</h4>
+                            <p>Pre-allocated dimensions for institutional banners, sponsor carousels, and leadership directories prevent jarring page shifts during live asset hydration.</p>
+                        </div>
+                        <div class="cs-highlight-box">
+                            <h4><i class="fas fa-bolt text-warning"></i> Nginx Gzip &amp; Brotli Stream</h4>
+                            <p>Sub-second delivery of critical medical algorithms and board examination updates via optimized reverse proxy caching layers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight 3: Enterprise Infrastructure, SSL & Data Protection -->
+                <div class="cs-block-card" data-aos="fade-up" data-aos-duration="800">
+                    <span class="cs-block-badge"><i class="fas fa-server"></i> Milestone 03</span>
+                    <h2>Enterprise Infrastructure, SSL &amp; Data Protection</h2>
+                    <p>
+                        Managing verified medical practitioners and confidential academic credentials demands strict server security and zero-downtime uptime architectures:
+                    </p>
+
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-6">
+                            <!-- Visual Verification Slot 2 -->
+                            <div class="cs-visual-slot" style="background: linear-gradient(145deg, #06112C, #0F2356);">
+                                <div class="cs-visual-header">
+                                    <div class="cs-visual-title"><i class="fas fa-shield-alt text-success"></i> Security &amp; Encryption Verification</div>
+                                    <span class="cs-visual-tag" style="background: rgba(16,185,129,0.25);">Hardened Active</span>
+                                </div>
+                                <div class="cs-security-grid">
+                                    <div class="cs-sec-item">
+                                        <div class="cs-sec-left">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span class="cs-sec-title">Automated Certbot SSL/TLS</span>
+                                        </div>
+                                        <span class="cs-sec-grade">PASS</span>
+                                    </div>
+                                    <div class="cs-sec-item">
+                                        <div class="cs-sec-left">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span class="cs-sec-title">Strict-Transport-Security</span>
+                                        </div>
+                                        <span class="cs-sec-grade">PASS</span>
+                                    </div>
+                                    <div class="cs-sec-item">
+                                        <div class="cs-sec-left">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span class="cs-sec-title">X-Frame-Options (DENY)</span>
+                                        </div>
+                                        <span class="cs-sec-grade">PASS</span>
+                                    </div>
+                                    <div class="cs-sec-item">
+                                        <div class="cs-sec-left">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span class="cs-sec-title">X-Content-Type-Options</span>
+                                        </div>
+                                        <span class="cs-sec-grade">PASS</span>
+                                    </div>
+                                    <div class="cs-sec-item">
+                                        <div class="cs-sec-left">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span class="cs-sec-title">Content-Security-Policy</span>
+                                        </div>
+                                        <span class="cs-sec-grade">PASS</span>
+                                    </div>
+                                    <div class="cs-sec-item">
+                                        <div class="cs-sec-left">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span class="cs-sec-title">Bot &amp; Honeypot Defense</span>
+                                        </div>
+                                        <span class="cs-sec-grade">PASS</span>
+                                    </div>
+                                </div>
+                                <p style="font-size: 12px; color: #94A3B8; text-align: center; margin: 14px 0 0;">
+                                    Enterprise Qualys SSL Labs &amp; Snyk compliant protocols active on production reverse proxy.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <ul class="cs-triad-points" style="gap: 16px;">
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong style="color: #0B1026;">Encrypted Transmission:</strong>
+                                        <span style="display: block; font-size: 14px; color: #64748B;">Configured automated Certbot SSL/TLS certification ensuring all membership verifications, form data, and account communications remain fully encrypted.</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong style="color: #0B1026;">Hardened Security Headers:</strong>
+                                        <span style="display: block; font-size: 14px; color: #64748B;">Implemented Strict-Transport-Security (HSTS), X-Content-Type-Options, X-Frame-Options, and robust CSP to safeguard against cross-site scripting (XSS) and domain impersonation.</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong style="color: #0B1026;">High-Availability Server Architecture:</strong>
+                                        <span style="display: block; font-size: 14px; color: #64748B;">Engineered on high-speed VPS infrastructure utilizing Nginx reverse proxies with PM2 process managers to ensure zero downtime during peak national conference registration cycles.</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight 4: Semantic Authority & Educational Search (E-E-A-T) -->
+                <div class="cs-block-card" data-aos="fade-up" data-aos-duration="800">
+                    <span class="cs-block-badge"><i class="fas fa-search"></i> Milestone 04</span>
+                    <h2>Semantic Authority &amp; Educational Search (E-E-A-T)</h2>
+                    <p>
+                        As an apex medical body, the platform's search footprint must convey immediate medical authority to search engines and AI research models:
+                    </p>
+
+                    <div class="row g-4">
+                        <div class="col-lg-4">
+                            <div class="cs-highlight-box" style="height: 100%;">
+                                <h4><i class="fas fa-code text-primary"></i> Institutional JSON-LD Schema</h4>
+                                <p>Embedded Organization, EducationalOrganization, MedicalBusiness, and Event schema markup to establish clear entity recognition in Google's Knowledge Graph.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="cs-highlight-box" style="height: 100%;">
+                                <h4><i class="fas fa-sitemap text-success"></i> Strict Search Hierarchy</h4>
+                                <p>Structured semantic markup (H1 through H4) cataloging board leadership, accredited hospitals, emergency training centres, and upcoming examinations for frictionless indexing.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="cs-highlight-box" style="height: 100%;">
+                                <h4><i class="fas fa-universal-access text-info"></i> Accessible Navigation (WCAG)</h4>
+                                <p>Clean ARIA labels, semantic landmark roles, and keyboard navigation compliance to ensure accessibility across hospital intranet browsers and mobile devices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Stack Specification Card -->
+                <div class="cs-stack-spec-card" data-aos="fade-up" data-aos-duration="800">
+                    <span class="cs-block-badge">Architecture Inventory</span>
+                    <h3 style="font-family: 'Kanit', sans-serif; font-size: 26px; color: #02155A; margin-bottom: 22px;">Technical Stack &amp; Infrastructure Summary</h3>
+
+                    <div class="cs-spec-row">
+                        <div class="cs-spec-label"><i class="fas fa-code text-primary"></i> Frontend Architecture</div>
+                        <div class="cs-spec-val">Semantic HTML5, Modular CSS, Clean Vanilla JS / React components for interactive tables and chapter filters</div>
+                    </div>
+                    <div class="cs-spec-row">
+                        <div class="cs-spec-label"><i class="fas fa-server text-success"></i> Server &amp; Deployment</div>
+                        <div class="cs-spec-val">High-speed VPS hosting, Nginx Reverse Proxy with Gzip/Brotli compression, PM2 process management</div>
+                    </div>
+                    <div class="cs-spec-row">
+                        <div class="cs-spec-label"><i class="fas fa-lock text-warning"></i> Security Layer</div>
+                        <div class="cs-spec-val">End-to-end TLS/SSL certificates, Content-Security-Policy (CSP), clickjacking prevention, bot-filtered submission endpoints</div>
+                    </div>
+                    <div class="cs-spec-row">
+                        <div class="cs-spec-label"><i class="fas fa-search-plus text-info"></i> Indexing &amp; Discovery</div>
+                        <div class="cs-spec-val">XML Sitemaps, robots.txt directives, Educational &amp; Event Schema (JSON-LD) with 100/100 Technical SEO</div>
+                    </div>
+                    <div class="cs-spec-row">
+                        <div class="cs-spec-label"><i class="fas fa-tachometer-alt text-danger"></i> Performance Benchmarks</div>
+                        <div class="cs-spec-val">Google PageSpeed Insights (100/100 SEO, 94+ Desktop Performance, 92+ Accessibility), CLS 0.00 zero-jitter hydration</div>
+                    </div>
+                </div>
+
+                <!-- Call to Action Banner -->
+                <div class="cs-action-banner" id="claim-mockup" data-aos="fade-up" data-aos-duration="800">
+                    <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(76, 217, 100, 0.15); color: #4cd964; border: 1px solid rgba(76, 217, 100, 0.3); padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 16px;">
+                        <i class="fa fa-gift"></i> Limited Offer • 100% Free Homepage Mockup
+                    </span>
+                    <h2>Need a Reliable, High-Capacity Web Platform for Your Organization?</h2>
+                    <p>
+                        From apex professional bodies and academic institutions to large-scale enterprise portals, Swiflare develops custom web platforms designed for high traffic, bulletproof security, and seamless user experiences.
+                    </p>
+                    <div class="cs-btn-cta-group">
+                        <a href="#claim-mockup" class="cs-btn-main open-lead-modal">
+                            <i class="fa fa-gift"></i> Claim Free Design Mockup <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="https://wa.me/917871737666?text=Hi%20Swiflare%2C%20I%20reviewed%20the%20SEMI%20institutional%20case%20study%20and%20would%20like%20a%20free%20website%20mockup." target="_blank" class="cs-btn-main" style="background: #25D366; border-color: #25D366;">
+                            <i class="fab fa-whatsapp"></i> Chat On WhatsApp
+                        </a>
+                        <a href="tel:+917871737666" class="cs-btn-secondary">
+                            <i class="fas fa-phone"></i> Call +91 78717 37666
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Site Footer Start-->
+        <footer class="site-footer">
+            <div class="site-footer__top">
+                <div class="container" data-aos="fade-up" data-aos-duration="1000">
+                    <div class="site-footer__top-inner">
+                        <div class="footer-widget__title-box">
+                            <h2 class="footer-widget__title"
+                                style="font-size: 45px; line-height: 1.2; margin-bottom: 15px;">Let's Build Something Exceptional</h2>
+                            <p class="footer-widget__text"
+                                style="max-width: 680px; font-size: 16px; line-height: 1.6; margin-top: 0;">Partner with <strong>Swiflare</strong> for modern, fast, and conversion-focused websites engineered around your business goals. From high-growth startups to established enterprises, we turn ideas into powerful digital experiences.</p>
+                        </div>
+                        <div class="footer-widget__btn">
+                            <a href="contact.html">Let’s Talk<span class="icon-arrow-up-right"></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="site-footer__bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="site-footer__bottom-inner">
+                                <div class="site-footer__bottom-menu-box">
+                                    <ul class="list-unstyled site-footer__bottom-menu">
+                                        <li><a href="about.html">About Company</a></li>
+                                        <li><a href="services.html">Services</a></li>
+                                        <li><a href="contact.html">contact</a></li>
+                                    </ul>
+                                    <ul class="list-unstyled site-footer__bottom-menu">
+                                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                                        <li><a href="about.html">Terms &amp; Conditions</a></li>
+                                    </ul>
+                                </div>
+                                <div class="site-footer__social-and-copyright">
+                                    <div class="site-footer__social-box">
+                                        <a href="https://www.facebook.com/profile.php?id=61575651645531" target="_blank" aria-label="Facebook"><span class="icon-facebook"></span></a>
+                                        <a href="https://x.com/Swiflare" target="_blank" aria-label="Twitter"><span class="icon-twitter"></span></a>
+                                        <a href="https://www.linkedin.com/in/swiflare-ai-innovations-107151364/" target="_blank" aria-label="LinkedIn"><span class="icon-linkin"></span></a>
+                                        <a href="https://www.instagram.com/swiflare/" target="_blank" aria-label="Instagram"><span class="icon-instagram"></span></a>
+                                    </div>
+                                    <p class="site-footer__copyright-text">Copyright © <span
+                                            class="dynamic-year"></span> <a href="#">Swiflare</a>. All Rights Reserved.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!--Site Footer End-->
+    </div><!-- /.page-wrapper -->
+
+    <!-- Mobile Nav Wrapper -->
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+            <div class="logo-box">
+                <a aria-label="logo image" href="index.html"><img alt="Swiflare" src="./assets/website-images/logo.png" width="150" /></a>
+            </div>
+            <div class="mobile-nav__container"></div>
+            <ul class="mobile-nav__contact list-unstyled">
+                <li><i class="fa fa-envelope"></i><a href="mailto:reachus@swiflare.com">reachus@swiflare.com</a></li>
+                <li><i class="fas fa-phone"></i><a href="tel:+917871737666">+91 7871737666</a></li>
+            </ul>
+            <div class="mobile-nav__top">
+                <div class="mobile-nav__social">
+                    <a class="fab fa-twitter" href="https://x.com/Swiflare" target="_blank"></a>
+                    <a class="fab fa-facebook-square" href="https://www.facebook.com/profile.php?id=61575651645531" target="_blank"></a>
+                    <a class="fab fa-linkedin" href="https://www.linkedin.com/in/swiflare-ai-innovations-107151364/" target="_blank"></a>
+                    <a class="fab fa-instagram" href="https://www.instagram.com/swiflare/" target="_blank"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Floating Sticky Quick-Conversion Bar -->
+    <div class="csd-mobile-sticky-bar">
+        <a href="tel:+917871737666" class="csd-sticky-btn csd-sticky-btn-call" aria-label="Call Now">
+            <i class="fa fa-phone"></i>
+        </a>
+        <a href="https://wa.me/917871737666?text=Hi%20Swiflare%2C%20I%20reviewed%20the%20SEMI%20institutional%20case%20study%20and%20would%20like%20a%20free%20website%20mockup." target="_blank" class="csd-sticky-btn csd-sticky-btn-wa" aria-label="Chat on WhatsApp">
+            <i class="fab fa-whatsapp" style="font-size: 16px;"></i>
+        </a>
+        <a href="#claim-mockup" class="csd-sticky-btn csd-sticky-btn-quote open-lead-modal">
+            <i class="fa fa-gift"></i> Claim Free Mockup
+        </a>
+    </div>
+
+    <!-- Quick Lead Modal Popup -->
+    <div class="csd-lead-modal-overlay" id="leadModalOverlay">
+        <div class="csd-lead-modal-content">
+            <button class="csd-modal-close" id="closeLeadModal" aria-label="Close modal">&times;</button>
+            <div class="csd-modal-offer-tag">
+                <i class="fa fa-gift"></i> 100% Free • No Obligation
+            </div>
+            <h3>Claim Your Free Website Design Mockup</h3>
+            <p>Ready to engineer an institutional or corporate web portal like SEMI? Get a custom homepage design mockup delivered in 24 hours.</p>
+            <form action="https://formsubmit.co/ajax/eba4b93e185c110d2718c7587f7062b6" method="POST" class="contact-form-validated">
+                <input type="hidden" name="_subject" value="SEMI Case Study Lead - Free Mockup Request">
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
+                    <input type="text" name="name" class="csd-quick-input" placeholder="Your Name *" required>
+                    <input type="tel" name="phone" class="csd-quick-input" placeholder="WhatsApp / Phone Number *" required>
+                    <input type="email" name="email" class="csd-quick-input" placeholder="Email Address *" required>
+                    <input type="text" name="website_or_business" class="csd-quick-input" placeholder="Organization / Institution Name *" required>
+                    <textarea name="notes" class="csd-quick-input" placeholder="Any specific technical or portal requirements? (Optional)" rows="2"></textarea>
+                </div>
+                <button type="submit" class="csd-quick-submit" style="margin-top: 0;">
+                    Get My Free Design Mockup <span class="icon-arrow-up-right"></span>
+                </button>
+                <div class="result" style="margin-top: 8px;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/jquery-latest.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/jquery.ajaxchimp.min.js"></script>
+    <script src="assets/js/jquery.appear.min.js"></script>
+    <script src="assets/js/swiper.min.js"></script>
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="assets/js/jquery.validate.min.js"></script>
+    <script src="assets/js/odometer.min.js"></script>
+    <script src="assets/js/wNumb.min.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/owl.carousel.min.js"></script>
+    <script src="assets/js/jquery-ui.js"></script>
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <script src="assets/js/marquee.min.js"></script>
+    <script src="assets/js/aos.js"></script>
+    <script src="assets/js/gsap/gsap.js"></script>
+    <script src="assets/js/gsap/ScrollTrigger.js"></script>
+    <script src="assets/js/gsap/SplitText.js"></script>
+    <script src="assets/js/jquery.circleType.js"></script>
+    <script src="assets/js/jquery.fittext.js"></script>
+    <script src="assets/js/jquery.lettering.min.js"></script>
+    <!-- template js -->
+    <script src="assets/js/script.js"></script>
+    <script>
+        $(document).ready(function() {
+            if ($('.dynamic-year').length) {
+                $('.dynamic-year').text(new Date().getFullYear());
+            }
+            setTimeout(function() {
+                $('.js-preloader').fadeOut(300);
+            }, 300);
+        });
+        if (typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+        }
+    </script>
+</body>
+
+</html>
